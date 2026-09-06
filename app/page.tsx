@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const SERVICES = [
@@ -155,17 +156,17 @@ export default function Home() {
             mounted ? "animate-fade-up stagger-5" : "opacity-0"
           }`}
         >
+          <Link
+            href="/register"
+            className="px-8 py-3 border border-[#00D4FF] bg-[rgba(0,212,255,0.08)] text-[#00D4FF] text-xs tracking-[0.2em] uppercase hover:bg-[rgba(0,212,255,0.16)] transition-all duration-300 cyan-glow"
+          >
+            Join the AI Agent Master Classes
+          </Link>
           <a
             href="#services"
-            className="px-8 py-3 border border-[#00D4FF] text-[#00D4FF] text-xs tracking-[0.2em] uppercase hover:bg-[rgba(0,212,255,0.08)] transition-all duration-300 cyan-glow"
-          >
-            Our Services
-          </a>
-          <a
-            href="#about"
             className="px-8 py-3 border border-[rgba(201,168,76,0.4)] text-[#C9A84C] text-xs tracking-[0.2em] uppercase hover:bg-[rgba(201,168,76,0.06)] transition-all duration-300"
           >
-            About the Company
+            Our Services
           </a>
         </div>
 
@@ -173,6 +174,52 @@ export default function Home() {
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
           <span className="text-[10px] tracking-[0.3em] uppercase text-[#5A7099]">Scroll</span>
           <div className="w-px h-12 bg-gradient-to-b from-[#5A7099] to-transparent" />
+        </div>
+      </section>
+
+      {/* ── HIGHLIGHT: AI AGENT MASTER CLASS ─────────────────────────── */}
+      <section id="masterclass" className="relative py-20 px-6 border-y border-[rgba(0,212,255,0.15)] bg-[rgba(0,212,255,0.03)]">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,212,255,0.07) 0%, transparent 70%)",
+          }}
+        />
+        <div className="relative max-w-4xl mx-auto text-center">
+          <p className="inline-flex items-center gap-2 px-3 py-1.5 border border-[rgba(0,212,255,0.3)] text-[10px] tracking-[0.25em] uppercase text-[#00D4FF] mb-8">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse inline-block" />
+            Now enrolling · Live cohort
+          </p>
+          <h2
+            className="font-display text-4xl sm:text-5xl md:text-6xl font-light leading-tight mb-6"
+            style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
+          >
+            Join the <span className="italic text-[#C9A84C]">AI Agent Master Classes</span>
+          </h2>
+          <p className="text-sm sm:text-base text-[#8AA0BB] leading-relaxed max-w-2xl mx-auto mb-10">
+            Live, hands-on training to build, deploy, and orchestrate autonomous
+            AI agents that solve real business problems. Reserve your seat with
+            your email and mobile number — we&apos;ll send the join link,
+            schedule, and reminders.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/register"
+              className="px-10 py-4 border border-[#00D4FF] bg-[rgba(0,212,255,0.1)] text-[#00D4FF] text-xs tracking-[0.25em] uppercase hover:bg-[rgba(0,212,255,0.2)] transition-all duration-300 cyan-glow"
+            >
+              Register Free
+            </Link>
+            <Link
+              href="/register"
+              className="px-10 py-4 border border-[rgba(90,112,153,0.4)] text-[#8AA0BB] text-xs tracking-[0.25em] uppercase hover:border-[#00D4FF] hover:text-[#E8EDF5] transition-all duration-300"
+            >
+              See what you&apos;ll build
+            </Link>
+          </div>
+          <p className="mt-6 text-[10px] tracking-wide text-[#3A5070]">
+            SMS opt-in is optional. Msg &amp; data rates may apply. Reply STOP to unsubscribe.
+          </p>
         </div>
       </section>
 
